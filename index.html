@@ -771,3 +771,128 @@
               <input type="text" id="f-posfeel" placeholder="الطمأنينة؟ الأمان؟ الفرح؟ السلام الداخلي؟…" />
               <div class="scale">
                 <div class="scale-top"><span class="scale-name">ما هو رصيد ذلك الشعور الإيجابي عندك الآن؟</span><span class="scale-val" id="v-posfeel">5</span></div>
+
+                <input type="range" id="s-posfeel" min="0" max="10" step="1" value="5" aria-label="رصيد الشعور الإيجابي الآن من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لا أملكه إطلاقًا</span><span>10 — أملكه بالكامل</span></div>
+              </div>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-posthought">ما هي أكثر فكرة إيجابية أنت الآن لا تملكها، وتتمنّى لو تملكها بعد الجلسة؟</label>
+              <input type="text" id="f-posthought" placeholder="مثال: «أنا أستحق أن أُحَب»… «أنا قادر على التغيير»…" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">ما هو رصيد تلك الفكرة عندك الآن؟</span><span class="scale-val" id="v-posthought">5</span></div>
+                <input type="range" id="s-posthought" min="0" max="10" step="1" value="5" aria-label="رصيد الفكرة الإيجابية الآن من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لا أصدّقها إطلاقًا</span><span>10 — أعيشها بالكامل</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q">
+              <label class="lab" for="f-ruqyah">هل ذهبت إلى الرقاة الشرعيين أو تسمع أيّ رقية؟
+                <span class="hint">وهل يتأثّر مثلث ألمك (شعورك، أفكارك، جسمك)؟ صِف ما يحدث معك عند الرقية.</span>
+              </label>
+              <textarea id="f-ruqyah" placeholder="صِف ما يحدث معك أثناء الرقية أو عند سماعها"></textarea>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة تأثّر مثلث ألمك عند الرقية</span><span class="scale-val" id="v-ruqyah">5</span></div>
+                <input type="range" id="s-ruqyah" min="0" max="10" step="1" value="5" aria-label="شدة تأثر مثلث الألم عند الرقية من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لا يتأثّر إطلاقًا</span><span>10 — يتأثّر بشدّة</span></div>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-times">هل توجد أوقات معيّنة يتمّ فيها تفعيل الألم؟
+                <span class="hint">قبل النوم؟ بعد النوم؟ في وقت أو مكان أو موقف معيّن؟</span>
+              </label>
+              <input type="text" id="f-times" placeholder="اذكر الأوقات أو المواقف التي يشتدّ فيها ألمك" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة الألم حين يُفعَّل في تلك الأوقات</span><span class="scale-val" id="v-times">5</span></div>
+                <input type="range" id="s-times" min="0" max="10" step="1" value="5" aria-label="شدة الألم عند تفعيله من صفر إلى عشرة" />
+                <div class="ends"><span>0 — خفيف جدًا</span><span>10 — يغمرني تمامًا</span></div>
+              </div>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-helpless">هل يوجد شخص يزعجك اليوم وتشعر أنّك عاجز أو مرتبك في التعامل معه؟</label>
+              <input type="text" id="f-helpless" placeholder="من هو؟ ولماذا يصعب عليك التعامل معه؟" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة العجز أو الارتباك في التعامل معه</span><span class="scale-val" id="v-helpless">5</span></div>
+                <input type="range" id="s-helpless" min="0" max="10" step="1" value="5" aria-label="شدة العجز أو الارتباك في التعامل مع هذا الشخص من صفر إلى عشرة" />
+                <div class="ends"><span>0 — ارتباك بسيط</span><span>10 — عجز تامّ</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q" style="margin-bottom:0">
+              <span class="lab">سؤال الوقت — أخبرنا مسبقًا بلطف <span class="req">*</span>
+                <span class="hint">إن احتاج عملنا وقتًا إضافيًا بعد الوقت المحدّد، يُحتسب بمعدل دولارين (2$) للدقيقة الواحدة، أي 60 دولارًا لكل نصف ساعة.</span>
+              </span>
+              <div class="choices" role="radiogroup" aria-label="المرونة بشأن تمديد الجلسة">
+                <label class="choice">
+                  <input type="radio" name="flex" value="مرن — أوافق على التمديد عند الحاجة (2$ للدقيقة الواحدة، أي 60$ لكل نصف ساعة)" />
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="ct"><b>أنا مرن بشأن التمديد</b><span>إن رأى فرقد المعمار أن العمل يحتاج وقتًا إضافيًا، فلا بأس أن نكمل.</span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="flex" value="أفضّل الالتزام بالوقت المحدد تمامًا دون تمديد" />
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="ct"><b>نلتزم بالوقت المحدّد تمامًا</b><span>أفضّل أن تنتهي الجلسة في موعدها، ونكمل في جلسة قادمة.</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-notes">ملاحظات إضافية
+                <span class="hint">أيّ شيء آخر تريد أن يعرفه فرقد المعمار قبل جلستك — اكتبه هنا بحرّية تامّة.</span>
+              </label>
+              <textarea id="f-notes" placeholder="اكتب أيّ ملاحظة أو تفصيل لم تجد له سؤالًا في الأعلى…"></textarea>
+            </div>
+          </div>
+
+          <div class="privacy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 4 5v6.1c0 5 3.4 9.7 8 11.1 4.6-1.4 8-6.1 8-11.1V5l-8-3.2zm0 5.4a2.7 2.7 0 0 1 2.7 2.7c0 1.1-.66 2.03-1.6 2.45V16a1.05 1.05 0 0 1-2.2 0v-3.66A2.72 2.72 0 0 1 9.3 9.9 2.7 2.7 0 0 1 12 7.2z"/></svg>
+            <div>إجاباتك <b>سرّية تمامًا</b>: عند الضغط على زر الإرسال يفتح واتساب في جهازك موجّهًا إلى رقم فرقد المعمار الخاص وحده، وإجاباتك جاهزة فيه — مكتوبة في الرسالة أو منسوخة لك لتلصقها — فتضغط «إرسال» هناك لتصله مباشرة للتحضير لجلستك. ولا يطّلع على إجاباتك أيّ شخص آخر، وهذه الصفحة لا تحفظ أيّ شيء منها.</div>
+          </div>
+
+          <div class="err" id="err" role="alert"></div>
+
+          <div class="actions">
+            <div class="send-steps" id="send-steps" style="display:none">
+              <span id="send-steps-text"></span>
+              <span class="steps-chips" id="send-steps-chips"></span>
+            </div>
+            <a class="btn btn-wa" id="btn-submit" href="https://wa.me/17209494115">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              <span id="submit-label">إرسال الإجابات عبر واتساب</span>
+            </a>
+            <button type="button" class="btn btn-copy-main" id="btn-copy-main">نسخ الإجابات</button>
+            <p class="fine" style="text-align:center;margin:0">سيفتح واتساب في جهازك برسالة جاهزة فيها إجاباتك — اضغط «إرسال» هناك لتأكيد وصولها. وإن كانت إجاباتك طويلة، قسّمناها لك إلى أجزاء قصيرة متتابعة: أرسل الجزء الأول، ثم عُد إلى هذه الصفحة واضغط زرّ الجزء التالي، حتى تكتمل كلّ الأجزاء.</p>
+            <p class="fine" style="text-align:center;margin:0">إن لم تُرسل الإجابات، انسخيها من هنا والصقيها في محادثتنا على واتساب</p>
+            <p class="fine" id="copy-main-status" role="status"></p>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <footer>
+      <div class="f-rule"></div>
+      فرقد المعمار — جلسات علاجية عبر Zoom<br />
+      للحجز والاستفسار عبر واتساب: <span dir="ltr">+1 720-949-4115</span>
+    </footer>
+  </div>
+
+  <!-- ================= شاشة التأكيد ================= -->
+  <div id="done">
+    <div class="seal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.8 12.2l-1.5 1.5 5.9 5.9L20.7 8.1l-1.5-1.5z"/></svg>
+    </div>
+    <h2>شكرًا لك — إجاباتك جاهزة</h2>
+    <p id="done-msg">إجاباتك جاهزة للإرسال إلى فرقد المعمار عبر واتساب.</p>
+    <div class="done-progress" id="done-progress" style="display:none"></div>
+    <div class="steps-chips" id="done-steps" style="display:none"></div>
+    <div class="done-tools">
+      <a class="btn btn-wa" id="btn-next-part" href="https://wa.me/17209494115" style="display:none">
