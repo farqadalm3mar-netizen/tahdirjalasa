@@ -1422,3 +1422,17 @@
     doneProgress.style.display = "none";
     doneSteps.style.display = "none";
     directLink.style.display = "";
+
+    directLink.href = WA_LINK;
+    directLink.textContent = "أو افتح واتساب وإجاباتك مكتوبة جاهزة في الرسالة";
+    copyStatus.textContent = "";
+    refreshSendUI();
+    document.querySelectorAll('input[type="range"]').forEach(function(r){
+      r.dispatchEvent(new Event("input"));
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
