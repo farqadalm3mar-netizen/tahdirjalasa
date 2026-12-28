@@ -460,3 +460,143 @@
               <div class="scale">
                 <div class="scale-top"><span class="scale-name">شدّة الإحساس الجسدي</span><span class="scale-val" id="v-body">5</span></div>
                 <input type="range" id="s-body" min="0" max="10" step="1" value="5" aria-label="شدة الإحساس الجسدي من صفر إلى عشرة" />
+
+                <div class="ends"><span>0 — لا أشعر بشيء</span><span>10 — مؤلم جدًا</span></div>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-person">أكثر شخص تشعر بالتوتر معه</label>
+              <input type="text" id="f-person" placeholder="من هو؟ وما طبيعة علاقتك به؟" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة التوتر معه</span><span class="scale-val" id="v-person">5</span></div>
+                <input type="range" id="s-person" min="0" max="10" step="1" value="5" aria-label="شدة التوتر مع هذا الشخص من صفر إلى عشرة" />
+                <div class="ends"><span>0 — توتر بسيط</span><span>10 — توتر شديد جدًا</span></div>
+              </div>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-memory">أكثر موقف ما زال عالقًا في ذاكرتك حتى اليوم</label>
+              <textarea id="f-memory" placeholder="مشهد يعود إليك رغم مرور الوقت — اكتبه كما تتذكّره"></textarea>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة أثر هذا الموقف عليك اليوم</span><span class="scale-val" id="v-memory">5</span></div>
+                <input type="range" id="s-memory" min="0" max="10" step="1" value="5" aria-label="شدة أثر الموقف العالق من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لم يعد يؤثّر</span><span>10 — كأنه حدث أمس</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <p style="margin-top:0">والآن ثلاثة أسئلة أعمق قليلًا — لا تفكّر طويلًا؛ اكتب أوّل ما يخطر في بالك بصدق، فهي ترسم لنا خريطة ما يدور داخلك.</p>
+
+            <div class="q">
+              <label class="lab" for="f-manager">ما هو الصوت الناقد العقلي والمحلّل اللاذع الذي يتوقّع كلّ شيء سيّئ، والذي زمنه المستقبل حصرًا؟
+                <span class="hint">توقّعات سلبية ومخاوف مستقبلية لم تحدث في الواقع — مجرّد احتمالات موجعة، قد تظهر كنبوءة أو حدس داخلي تجاه شخص ما أو علاقة. اكتب هذا الصوت كما تسمعه داخلك.</span>
+              </label>
+              <textarea id="f-manager" placeholder="مثال: «أكيد راح يتركني… أكيد بيصير شيء سيّئ…»"></textarea>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة حضور هذا الصوت</span><span class="scale-val" id="v-manager">5</span></div>
+                <input type="range" id="s-manager" min="0" max="10" step="1" value="5" aria-label="شدة حضور الصوت الناقد من صفر إلى عشرة" />
+                <div class="ends"><span>0 — بالكاد أسمعه</span><span>10 — لا يكفّ عن الكلام</span></div>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-exile">ما هو الشعور القديم المزمن الذي ينتمي للماضي، ويظهر بطريقة مشاعرية مزمنة ومتكرّرة؟
+                <span class="hint">شعور تعرفه منذ زمن بعيد، يعود إليك مرارًا وكأنّه يعيش في زمن آخر غير زمنك الآن.</span>
+              </label>
+              <input type="text" id="f-exile" placeholder="شعور بالهجر؟ بالخزي؟ بأنّك غير محبوب؟…" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة هذا الشعور حين يظهر</span><span class="scale-val" id="v-exile">5</span></div>
+                <input type="range" id="s-exile" min="0" max="10" step="1" value="5" aria-label="شدة الشعور القديم المزمن من صفر إلى عشرة" />
+                <div class="ends"><span>0 — خفيف وعابر</span><span>10 — يغمرني تمامًا</span></div>
+              </div>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-fire">ما هي طريقتك في إطفاء الألم الذي تشعر به في لحظة الألم؟
+                <span class="hint">شيء لا علاقة له بالعقل ولا بالشعور — إجراء سريع تأخذه دون أيّ تفكير أو شعور، لتُطفئ الاحتراق الداخلي فورًا.</span>
+              </label>
+              <input type="text" id="f-fire" placeholder="النوم؟ الانسحاب؟ الأكل؟ الهاتف؟ الانفجار؟…" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">كم تلجأ إلى هذه الطريقة؟</span><span class="scale-val" id="v-fire">5</span></div>
+                <input type="range" id="s-fire" min="0" max="10" step="1" value="5" aria-label="تكرار اللجوء إلى طريقة إطفاء الألم من صفر إلى عشرة" />
+                <div class="ends"><span>0 — نادرًا جدًا</span><span>10 — في كلّ مرّة أتألّم</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-goalfeel">سؤال أخير قبل جلستك: ما الشعور الذي تريد أن تخرج به من الجلسة؟
+                <span class="hint">(مثال: الطمأنينة، الأمان، الخفّة، الثقة، السلام الداخلي)</span>
+              </label>
+              <input type="text" id="f-goalfeel" placeholder="اكتب اسم الشعور الذي تريده" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">وكم رصيدك من هذا الشعور الآن، وأنت تكتب إجاباتك؟</span><span class="scale-val" id="v-goalfeel">5</span></div>
+                <input type="range" id="s-goalfeel" min="0" max="10" step="1" value="5" aria-label="رصيد الشعور الذي تريد الخروج به من الجلسة الآن من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لا أشعر به أبدًا</span><span>10 — يملؤني تمامًا</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">أسئلة أخيرة عن عالمك الداخلي</h3>
+            <p>أربعة أسئلة أخيرة بهدوء — اكتب أوّل ما يخطر في بالك بصدق، فلا إجابة صحيحة أو خاطئة هنا.</p>
+
+            <div class="q">
+              <label class="lab" for="f-inner-1">لو زال من داخلك شيء واحد يثقلك منذ زمن بعيد، فما هو؟ وما الصفة التي تتمنّى أن تحلّ محلّه؟</label>
+              <textarea id="f-inner-1" placeholder="اكتب ما يخطر في بالك بصدق"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-inner-2">ما الصفة التي يمدحك الناس عليها ويرونها قوةً فيك، لكنّها في الحقيقة تُتعبك من الداخل؟</label>
+              <textarea id="f-inner-2" placeholder="الصفة التي يراها الناس قوةً فيك، وتشعر أنت بثقلها"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-inner-3">حين تكون في أضعف حالاتك، ما الجملة التي تتردّد في رأسك بصوت ناقد أو مُخيف؟ اكتبها كما تسمعها تمامًا.</label>
+              <textarea id="f-inner-3" placeholder="اكتب الجملة بنفس كلماتها كما تسمعها في رأسك"></textarea>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-inner-4">تذكّر موقفًا شعرت فيه أنك في أفضل حالاتك: هادئًا، واضحًا، واثقًا، تقود نفسك ولا يقودك شيء. ما الصفة التي كانت حاضرةً فيك بقوّة في تلك اللحظة؟</label>
+              <textarea id="f-inner-4" placeholder="الصفة التي كانت حاضرةً فيك بقوّة في تلك اللحظة"></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <p style="margin-top:0">والآن نعود معًا إلى الطفولة — فكثير مما نشعر به اليوم له جذور قديمة هناك. أجب بما تتذكّره وبما تشعر به، بلا ترتيب ولا تجميل.</p>
+
+            <div class="q">
+              <label class="lab" for="f-father-img">كطفل صغير، ما هي صورة الأب في خيالك؟</label>
+              <textarea id="f-father-img" placeholder="كيف كنت تراه وأنت صغير؟ قريب؟ بعيد؟ حنون؟ مخيف؟…"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-father-event">حدث موجع مع الأب ما زال عالقًا ولا تنساه، وكلّما تذكّرته تتأثّر وترتبك وتنزعج</label>
+              <textarea id="f-father-event" placeholder="اكتب الحدث كما تتذكّره"></textarea>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة أثر هذا الحدث عليك اليوم</span><span class="scale-val" id="v-father-event">5</span></div>
+                <input type="range" id="s-father-event" min="0" max="10" step="1" value="5" aria-label="شدة أثر الحدث الموجع مع الأب من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لم يعد يؤثّر</span><span>10 — كأنّه حدث أمس</span></div>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-mother-img">كطفل صغير، ما هي صورة الأم في خيالك؟</label>
+              <textarea id="f-mother-img" placeholder="كيف كنت تراها وأنت صغير؟"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-mother-event">حدث موجع مع الأم ما زال عالقًا ولا تنساه، وكلّما تذكّرته تتأثّر وترتبك وتنزعج</label>
+              <textarea id="f-mother-event" placeholder="اكتب الحدث كما تتذكّره"></textarea>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة أثر هذا الحدث عليك اليوم</span><span class="scale-val" id="v-mother-event">5</span></div>
+                <input type="range" id="s-mother-event" min="0" max="10" step="1" value="5" aria-label="شدة أثر الحدث الموجع مع الأم من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لم يعد يؤثّر</span><span>10 — كأنّه حدث أمس</span></div>
+              </div>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-parents-conflict">كطفل صغير، هل كنت ترى الوالدين في صراعات دائمة أمامك؟
