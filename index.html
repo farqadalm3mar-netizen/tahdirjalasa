@@ -1018,3 +1018,157 @@
     if (val("f-meds")) lines.push("الأدوية النفسية: " + val("f-meds"));
     if (val("f-wish"))    lines.push("أهم تغيير يتمنّاه: " + val("f-wish"));
     if (val("f-posfeel")) lines.push("أكثر شعور إيجابي لا يملكه ويتمنّى امتلاكه بعد الجلسة: " + val("f-posfeel") + "  (رصيده الآن: " + val("s-posfeel") + "/10)");
+
+    if (val("f-posthought")) lines.push("أكثر فكرة إيجابية لا يملكها ويتمنّى امتلاكها بعد الجلسة: " + val("f-posthought") + "  (رصيدها الآن: " + val("s-posthought") + "/10)");
+    if (val("f-ruqyah")) lines.push("الرقية الشرعية وما يحدث معه عندها: " + val("f-ruqyah") + "  (شدّة تأثّر مثلث ألمه عند الرقية: " + val("s-ruqyah") + "/10)");
+    if (val("f-times")) lines.push("أوقات تفعيل الألم: " + val("f-times") + "  (شدّة الألم عند التفعيل: " + val("s-times") + "/10)");
+    if (val("f-helpless")) lines.push("شخص يزعجه اليوم ويشعر بالعجز أو الارتباك معه: " + val("f-helpless") + "  (شدّة العجز أو الارتباك: " + val("s-helpless") + "/10)");
+    if (val("f-notes")) lines.push("ملاحظات إضافية من العميل: " + val("f-notes"));
+    lines.push("");
+    lines.push("موقف العميل من تمديد الجلسة: " + (flex ? flex.value : "لم يُجب"));
+    return lines.join("\n");
+  }
+
+  /* نسخة مختصرة لرسائل واتساب: وسوم قصيرة بدل نصوص الأسئلة الطويلة،
+     بترتيب الحقول نفسه الذي يعرفه فرقد المعمار — أسئلة الصفحة نفسها لا تتغيّر */
+  function composeShortLines(){
+    var flex = document.querySelector('input[name="flex"]:checked');
+    var L = [];
+    if (val("f-age"))    L.push("العمر: " + val("f-age"));
+    if (val("f-place"))  L.push("البلد والمدينة: " + val("f-place"));
+    if (val("f-known"))  L.push("منذ متى يعرفنا: " + val("f-known"));
+    if (val("f-source")) L.push("من أين سمع عنّا: " + val("f-source"));
+    L.push("المشكلة الأساسية: " + val("f-problem"));
+    if (val("f-since")) L.push("منذ متى: " + val("f-since"));
+    L.push("");
+    L.push("أكثر شعور مزمن: " + (val("f-feeling") || "—") + "  (الشدّة: " + val("s-feeling") + "/10)");
+    L.push("أكثر فكرة مزمنة: " + (val("f-thought") || "—") + "  (الشدّة: " + val("s-thought") + "/10)");
+    L.push("موضعه في الجسد: " + (val("f-body") || "—") + "  (شدّة الإحساس الجسدي: " + val("s-body") + "/10)");
+    L.push("أكثر شخص يتوتر معه: " + (val("f-person") || "—") + "  (شدّة التوتر: " + val("s-person") + "/10)");
+    L.push("الموقف العالق في الذاكرة: " + (val("f-memory") || "—") + "  (شدّة أثره: " + val("s-memory") + "/10)");
+    L.push("");
+    L.push("— خريطة الأجزاء —");
+    L.push("الجزء المدير: " + (val("f-manager") || "—") + "  (شدّة حضوره: " + val("s-manager") + "/10)");
+    L.push("الجزء المنفي: " + (val("f-exile") || "—") + "  (شدّته: " + val("s-exile") + "/10)");
+    L.push("الجزء الإطفائي: " + (val("f-fire") || "—") + "  (تكرار اللجوء إليه: " + val("s-fire") + "/10)");
+    if (val("f-goalfeel")) L.push("الشعور المطلوب من الجلسة: " + val("f-goalfeel") + "  (رصيده الآن: " + val("s-goalfeel") + "/10)");
+    var inn = [];
+    if (val("f-inner-1")) inn.push("الشيء المثقل منذ زمن والصفة البديلة: " + val("f-inner-1"));
+    if (val("f-inner-2")) inn.push("الصفة الممدوحة المُتعبة: " + val("f-inner-2"));
+    if (val("f-inner-3")) inn.push("جملة الناقد الداخلي في أضعف حالاته: " + val("f-inner-3"));
+    if (val("f-inner-4")) inn.push("صفة أفضل حالاته: " + val("f-inner-4"));
+    if (inn.length){ L.push(""); L.push("— عالمك الداخلي —"); inn.forEach(function(x){ L.push(x); }); }
+    var fam = [];
+    if (val("f-father-img")) fam.push("صورة الأب كطفل: " + val("f-father-img"));
+    if (val("f-father-event")) fam.push("حدث موجع مع الأب: " + val("f-father-event") + "  (شدّة أثره: " + val("s-father-event") + "/10)");
+    if (val("f-mother-img")) fam.push("صورة الأم كطفل: " + val("f-mother-img"));
+    if (val("f-mother-event")) fam.push("حدث موجع مع الأم: " + val("f-mother-event") + "  (شدّة أثره: " + val("s-mother-event") + "/10)");
+    if (val("f-parents-conflict")) fam.push("صراعات الوالدين أمامه كطفل: " + val("f-parents-conflict") + "  (شدّة أثرها: " + val("s-conflict") + "/10)");
+    if (val("f-conf-feel") || val("f-conf-think") || val("f-conf-body"))
+      fam.push("مثلث ألمه عند صراعات الوالدين — شعوره: " + (val("f-conf-feel") || "—") + " | أفكاره: " + (val("f-conf-think") || "—") + " | جسمه: " + (val("f-conf-body") || "—"));
+    if (fam.length){ L.push(""); L.push("— الطفولة والعائلة —"); fam.forEach(function(x){ L.push(x); }); }
+    var rel = [];
+    if (val("f-partner-img")) rel.push("صورة الشريك: " + val("f-partner-img"));
+    if (val("f-partner-feel")) rel.push("شعوره تجاه الشريك: " + val("f-partner-feel"));
+    if (val("f-partner-think")) rel.push("أفكاره تجاه الشريك: " + val("f-partner-think"));
+    if (val("f-partner-pattern")) rel.push("نمطه عند مشكلة مع الشريك: " + val("f-partner-pattern"));
+    if (val("f-bully")) rel.push("التنمّر في الطفولة: " + val("f-bully"));
+    if (val("f-bully-said")) rel.push("ما كان يُقال عنه: " + val("f-bully-said"));
+    if (val("f-bully-feel")) rel.push("شعوره تجاه التنمّر: " + val("f-bully-feel"));
+    if (val("f-bully-inner")) rel.push("حواره الداخلي تجاهه: " + val("f-bully-inner"));
+    if (val("f-bully-react")) rel.push("ردّة فعله أمام المتنمّر: " + val("f-bully-react"));
+    if (val("f-bully") || val("f-bully-said") || val("f-bully-feel") || val("f-bully-inner") || val("f-bully-react"))
+      rel.push("شدّة أثر التنمّر حتى اليوم: " + val("s-bully") + "/10");
+    if (rel.length){ L.push(""); L.push("— الشريك والتنمّر —"); rel.forEach(function(x){ L.push(x); }); }
+    var ab = [];
+    if (val("f-harass-out")) ab.push("تحرّش خارجي: " + val("f-harass-out"));
+    if (val("f-harass-family")) ab.push("متحرّش من داخل العائلة: " + val("f-harass-family"));
+    if (val("f-rape")) ab.push("اغتصاب كامل: " + val("f-rape"));
+    if (ab.length) ab.push("شدّة أثر ما حدث اليوم: " + val("s-abuse") + "/10");
+    if (ab.length){ L.push(""); L.push("— التحرّش والاغتصاب —"); ab.forEach(function(x){ L.push(x); }); }
+    var rk = [];
+    var rp1 = val("r-pain-1"), rp2 = val("r-pain-2"), rp3 = val("r-pain-3");
+    if (rp1 || rp2 || rp3)
+      rk.push("ترتيب ثلاثي الألم من الأشدّ إلى الأقلّ: " + (rp1 || "—") + "، " + (rp2 || "—") + "، " + (rp3 || "—"));
+    if (val("f-people")) rk.push("الأشخاص المزعجون مرتّبين:\n" + val("f-people"));
+    if (val("f-situations")) rk.push("المواقف المزعجة مرتّبة:\n" + val("f-situations"));
+    if (rk.length){ L.push(""); L.push("— تسلسلات الألم والإزعاج —"); rk.forEach(function(x){ L.push(x); }); }
+    if (val("f-somatic")) L.push("أعراض جسدية بلا تفسير طبي: " + val("f-somatic"));
+    if (val("f-trauma"))  L.push("حدث صادم رئيسي: " + val("f-trauma"));
+    if (val("f-history")) L.push("طبيب نفسي أو أدوية نفسية: " + val("f-history"));
+    if (val("f-diagnosis")) L.push("التشخيص الذي قيل له: " + val("f-diagnosis"));
+    if (val("f-meds")) L.push("الأدوية النفسية: " + val("f-meds"));
+    if (val("f-wish"))    L.push("أهم تغيير يتمنّاه: " + val("f-wish"));
+    if (val("f-posfeel")) L.push("شعور إيجابي يتمنّاه بعد الجلسة: " + val("f-posfeel") + "  (رصيده الآن: " + val("s-posfeel") + "/10)");
+    if (val("f-posthought")) L.push("فكرة إيجابية يتمنّاها بعد الجلسة: " + val("f-posthought") + "  (رصيدها الآن: " + val("s-posthought") + "/10)");
+    if (val("f-ruqyah")) L.push("الرقية الشرعية وما يحدث عندها: " + val("f-ruqyah") + "  (شدّة تأثّر مثلث ألمه عند الرقية: " + val("s-ruqyah") + "/10)");
+    if (val("f-times")) L.push("أوقات تفعيل الألم: " + val("f-times") + "  (شدّة الألم عند التفعيل: " + val("s-times") + "/10)");
+    if (val("f-helpless")) L.push("شخص يزعجه ويعجز معه: " + val("f-helpless") + "  (شدّة العجز أو الارتباك: " + val("s-helpless") + "/10)");
+    if (val("f-notes")) L.push("ملاحظات إضافية: " + val("f-notes"));
+    L.push("");
+    L.push("تمديد الجلسة: " + (flex ? (flex.value.indexOf("مرن") === 0 ? "مرن — أوافق على التمديد عند الحاجة" : "الالتزام بالوقت المحدد دون تمديد") : "لم يُجب"));
+    return L;
+  }
+
+  /* طول النص بعد ترميزه داخل الرابط — الحرف العربي الواحد يصير ستة أحرف */
+  function encLen(s){
+    try { return encodeURIComponent(s).length; } catch(e){ return Infinity; }
+  }
+
+  /* تجميع الأسطر في أجزاء لا يتجاوز أيٌّ منها الميزانية، مع تقسيم
+     السطر الواحد نفسه إن كان أطول منها وحده */
+  function chunkLines(lines, budget){
+    var chunks = [], cur = [], curLen = 0;
+    function flush(){
+      if (cur.length){ chunks.push(cur.join("\n").replace(/^\n+|\n+$/g, "")); cur = []; curLen = 0; }
+    }
+    lines.forEach(function(line){
+      var ll = encLen(line);
+      if (ll > budget){
+        flush();
+        var rest = line;
+        while (encLen(rest) > budget){
+          var lo = 1, hi = rest.length, fit = 1, mid;
+          while (lo <= hi){
+            mid = (lo + hi) >> 1;
+            if (encLen(rest.slice(0, mid)) <= budget){ fit = mid; lo = mid + 1; } else { hi = mid - 1; }
+          }
+          var cut = fit;
+          var sp = rest.lastIndexOf(" ", fit);
+          if (sp > fit * 0.6) cut = sp;
+          if (cut > 1){
+            var cc = rest.charCodeAt(cut - 1);
+            if (cc >= 0xD800 && cc <= 0xDBFF) cut--;
+          }
+          chunks.push(rest.slice(0, cut));
+          rest = rest.slice(cut).replace(/^\s+/, "");
+        }
+        if (rest){ cur = [rest]; curLen = encLen(rest); }
+      } else if (curLen + (cur.length ? 3 : 0) + ll > budget){
+        flush();
+        cur = [line]; curLen = ll;
+      } else {
+        curLen += (cur.length ? 3 : 0) + ll;
+        cur.push(line);
+      }
+    });
+    flush();
+    return chunks.filter(function(c){ return c.length; });
+  }
+
+  function partHeader(i, n, name){
+    return "🌿 استبيان جلسة — الجزء " + i + " من " + n + " — " + name;
+  }
+
+  /* قاعدة القرار حسابية لحظية: تُركَّب الرسالة المختصرة وتُشفَّر كما ستظهر
+     في رابط wa.me ويُقاس طول الرابط فعليًا — ضمن الحدّ الآمن (3500) يعني
+     إرسالًا واحدًا بزرّ واحد، وتجاوزه يعني تقسيمًا تلقائيًا عند حدود
+     الحقول إلى أقلّ عدد من الأجزاء */
+  function buildParts(){
+    var name = val("f-name");
+    var lines = composeShortLines();
+    var budget = MAX_URL_LEN - (WA_LINK + "?text=").length - encLen(partHeader(88, 88, name)) - 3;
+    var chunks = chunkLines(lines, budget);
+    if (chunks.length > 1){
+      /* ثبتت الحاجة إلى التقسيم: نعيد التجميع مع حجز مكان سطر «يتبع»
+         في نهاية كل جزء عدا الأخير */
