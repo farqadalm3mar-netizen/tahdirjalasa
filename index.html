@@ -896,3 +896,125 @@
     <div class="steps-chips" id="done-steps" style="display:none"></div>
     <div class="done-tools">
       <a class="btn btn-wa" id="btn-next-part" href="https://wa.me/17209494115" style="display:none">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        <span id="next-part-label">إرسال الجزء التالي عبر واتساب</span>
+      </a>
+      <a class="btn btn-wa" id="btn-open-chat" href="https://wa.me/17209494115">فتح محادثة واتساب مع فرقد المعمار</a>
+      <button class="btn btn-copy" id="btn-copy" type="button">نسخ إجاباتي كاملة</button>
+      <p class="fine" id="copy-status" role="status"></p>
+      <label class="done-lab" for="answers-text">إجاباتك كاملة في هذا المربع — إن لم تظهر مكتوبة داخل واتساب، انسخها من هنا والصقها في المحادثة ثم اضغط «إرسال»:</label>
+      <textarea id="answers-text" readonly rows="9"></textarea>
+      <a class="done-direct" id="btn-direct" href="https://wa.me/17209494115">أو افتح واتساب وإجاباتك مكتوبة جاهزة في الرسالة</a>
+    </div>
+    <p style="margin-top:26px">حمّل التطبيقين، وجهّز جهازك الثاني إن توفّر، وكن في مكان هادئ قبل الموعد بدقائق.</p>
+    <p style="font-family:'Amiri',serif;font-size:21px;color:var(--gold-bright)">نراك في جلستك 🌿</p>
+    <button class="again" id="btn-again" type="button">تعبئة استبيان جديد</button>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* --- إخفاء شاشة التحميل: وصلنا هنا يعني أن الصفحة بُنيت كاملة --- */
+  var loader = document.getElementById("page-loader");
+  if (loader){
+    loader.classList.add("hide");
+    setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 600);
+  }
+
+  /* --- live scale readouts --- */
+  function bindScale(rangeId, outId){
+    var r = document.getElementById(rangeId), o = document.getElementById(outId);
+    function paint(){
+      o.textContent = r.value;
+      r.style.setProperty("--fill", (r.value * 10) + "%");
+    }
+    r.addEventListener("input", paint);
+    paint();
+  }
+  [["s-feeling","v-feeling"],["s-thought","v-thought"],["s-body","v-body"],
+   ["s-person","v-person"],["s-memory","v-memory"],["s-manager","v-manager"],
+   ["s-exile","v-exile"],["s-fire","v-fire"],["s-father-event","v-father-event"],
+   ["s-mother-event","v-mother-event"],["s-conflict","v-conflict"],["s-bully","v-bully"],
+   ["s-abuse","v-abuse"],["s-ruqyah","v-ruqyah"],["s-times","v-times"],
+   ["s-helpless","v-helpless"],["s-posfeel","v-posfeel"],["s-posthought","v-posthought"],
+   ["s-goalfeel","v-goalfeel"]].forEach(function(p){ bindScale(p[0], p[1]); });
+
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+
+  function compose(){
+    var flex = document.querySelector('input[name="flex"]:checked');
+    var lines = [];
+    lines.push("🌿 استبيان التحضير للجلسة — فرقد المعمار");
+    lines.push("———————————");
+    lines.push("الاسم: " + val("f-name"));
+    if (val("f-age"))    lines.push("العمر: " + val("f-age"));
+    if (val("f-place"))  lines.push("البلد والمدينة: " + val("f-place"));
+    if (val("f-known"))  lines.push("منذ متى يعرفنا: " + val("f-known"));
+    if (val("f-source")) lines.push("من أين سمع عنّا: " + val("f-source"));
+    lines.push("");
+    lines.push("المشكلة الأساسية: " + val("f-problem"));
+    if (val("f-since")) lines.push("منذ متى: " + val("f-since"));
+    lines.push("");
+    lines.push("أكثر شعور مزمن: " + (val("f-feeling") || "—") + "  (الشدّة: " + val("s-feeling") + "/10)");
+    lines.push("أكثر فكرة مزمنة: " + (val("f-thought") || "—") + "  (الشدّة: " + val("s-thought") + "/10)");
+    lines.push("موضعه في الجسد: " + (val("f-body") || "—") + "  (شدّة الإحساس الجسدي: " + val("s-body") + "/10)");
+    lines.push("أكثر شخص يتوتر معه: " + (val("f-person") || "—") + "  (شدّة التوتر: " + val("s-person") + "/10)");
+    lines.push("الموقف العالق في الذاكرة: " + (val("f-memory") || "—") + "  (شدّة أثره: " + val("s-memory") + "/10)");
+    lines.push("");
+    lines.push("— خريطة الأجزاء —");
+    lines.push("الجزء المدير هو: " + (val("f-manager") || "—") + "  (شدّة حضوره: " + val("s-manager") + "/10)");
+    lines.push("الجزء المنفي هو: " + (val("f-exile") || "—") + "  (شدّته: " + val("s-exile") + "/10)");
+    lines.push("الجزء الإطفائي هو: " + (val("f-fire") || "—") + "  (تكرار اللجوء إليه: " + val("s-fire") + "/10)");
+    if (val("f-goalfeel")) lines.push("الشعور الذي يريد الخروج به من الجلسة: " + val("f-goalfeel") + "  (رصيده الآن: " + val("s-goalfeel") + "/10)");
+    var inn = [];
+    if (val("f-inner-1")) inn.push("لو زال من داخلك شيء واحد يثقلك منذ زمن بعيد، فما هو؟ وما الصفة التي تتمنّى أن تحلّ محلّه؟\n" + val("f-inner-1"));
+    if (val("f-inner-2")) inn.push("ما الصفة التي يمدحك الناس عليها ويرونها قوةً فيك، لكنّها في الحقيقة تُتعبك من الداخل؟\n" + val("f-inner-2"));
+    if (val("f-inner-3")) inn.push("حين تكون في أضعف حالاتك، ما الجملة التي تتردّد في رأسك بصوت ناقد أو مُخيف؟ اكتبها كما تسمعها تمامًا.\n" + val("f-inner-3"));
+    if (val("f-inner-4")) inn.push("تذكّر موقفًا شعرت فيه أنك في أفضل حالاتك: هادئًا، واضحًا، واثقًا، تقود نفسك ولا يقودك شيء. ما الصفة التي كانت حاضرةً فيك بقوّة في تلك اللحظة؟\n" + val("f-inner-4"));
+    if (inn.length){ lines.push(""); lines.push("— أسئلة أخيرة عن عالمك الداخلي —"); inn.forEach(function(x){ lines.push(x); }); }
+    var fam = [];
+    if (val("f-father-img")) fam.push("صورة الأب في خياله كطفل: " + val("f-father-img"));
+    if (val("f-father-event")) fam.push("حدث موجع عالق مع الأب: " + val("f-father-event") + "  (شدّة أثره: " + val("s-father-event") + "/10)");
+    if (val("f-mother-img")) fam.push("صورة الأم في خياله كطفل: " + val("f-mother-img"));
+    if (val("f-mother-event")) fam.push("حدث موجع عالق مع الأم: " + val("f-mother-event") + "  (شدّة أثره: " + val("s-mother-event") + "/10)");
+    if (val("f-parents-conflict")) fam.push("صراعات الوالدين أمامه كطفل: " + val("f-parents-conflict") + "  (شدّة أثرها: " + val("s-conflict") + "/10)");
+    if (val("f-conf-feel") || val("f-conf-think") || val("f-conf-body"))
+      fam.push("مثلث ألمه أثناء صراعات الوالدين — شعوره: " + (val("f-conf-feel") || "—") + " | أفكاره: " + (val("f-conf-think") || "—") + " | جسمه: " + (val("f-conf-body") || "—"));
+    if (fam.length){ lines.push(""); lines.push("— الطفولة والعائلة —"); fam.forEach(function(x){ lines.push(x); }); }
+    var rel = [];
+    if (val("f-partner-img")) rel.push("صورة الشريك الحالي: " + val("f-partner-img"));
+    if (val("f-partner-feel")) rel.push("شعوره تجاه الشريك: " + val("f-partner-feel"));
+    if (val("f-partner-think")) rel.push("أفكاره تجاه الشريك: " + val("f-partner-think"));
+    if (val("f-partner-pattern")) rel.push("نمطه عند وجود مشكلة مع الشريك: " + val("f-partner-pattern"));
+    if (val("f-bully")) rel.push("تعرّضه للتنمّر في الطفولة: " + val("f-bully"));
+    if (val("f-bully-said")) rel.push("ما كان يُقال عنه: " + val("f-bully-said"));
+    if (val("f-bully-feel")) rel.push("شعوره تجاه التنمّر: " + val("f-bully-feel"));
+    if (val("f-bully-inner")) rel.push("حواره الداخلي تجاهه: " + val("f-bully-inner"));
+    if (val("f-bully-react")) rel.push("سلوكه كردّة فعل أمام المتنمّر: " + val("f-bully-react"));
+    if (val("f-bully") || val("f-bully-said") || val("f-bully-feel") || val("f-bully-inner") || val("f-bully-react"))
+      rel.push("شدّة أثر التنمّر عليه حتى اليوم: " + val("s-bully") + "/10");
+    if (rel.length){ lines.push(""); lines.push("— الشريك والتنمّر —"); rel.forEach(function(x){ lines.push(x); }); }
+    var ab = [];
+    if (val("f-harass-out")) ab.push("تحرّش خارجي: " + val("f-harass-out"));
+    if (val("f-harass-family")) ab.push("متحرّش من داخل العائلة: " + val("f-harass-family"));
+    if (val("f-rape")) ab.push("اغتصاب كامل: " + val("f-rape"));
+    if (ab.length) ab.push("شدّة أثر ما حدث عليه اليوم: " + val("s-abuse") + "/10");
+    if (ab.length){ lines.push(""); lines.push("— التحرّش والاغتصاب —"); ab.forEach(function(x){ lines.push(x); }); }
+    var rk = [];
+    var rp1 = val("r-pain-1"), rp2 = val("r-pain-2"), rp3 = val("r-pain-3");
+    if (rp1 || rp2 || rp3)
+      rk.push("ترتيب ثلاثي الألم من الأشدّ وجعًا إلى الأقلّ: الأشدّ: " + (rp1 || "—") + "، ثم: " + (rp2 || "—") + "، ثم الأقلّ: " + (rp3 || "—"));
+    if (val("f-people")) rk.push("الأشخاص المزعجون مرتّبين من الأكثر إزعاجًا إلى الأقلّ:\n" + val("f-people"));
+    if (val("f-situations")) rk.push("المواقف المزعجة مرتّبة من الأشدّ إزعاجًا إلى الأقلّ:\n" + val("f-situations"));
+    if (rk.length){ lines.push(""); lines.push("— تسلسلات الألم والإزعاج —"); rk.forEach(function(x){ lines.push(x); }); }
+    if (val("f-somatic")) lines.push("أعراض جسدية بلا تفسير طبي: " + val("f-somatic"));
+    if (val("f-trauma"))  lines.push("حدث صادم رئيسي: " + val("f-trauma"));
+    if (val("f-history")) lines.push("طبيب نفسي أو أدوية نفسية: " + val("f-history"));
+    if (val("f-diagnosis")) lines.push("التشخيص الذي قيل له: " + val("f-diagnosis"));
+    if (val("f-meds")) lines.push("الأدوية النفسية: " + val("f-meds"));
+    if (val("f-wish"))    lines.push("أهم تغيير يتمنّاه: " + val("f-wish"));
+    if (val("f-posfeel")) lines.push("أكثر شعور إيجابي لا يملكه ويتمنّى امتلاكه بعد الجلسة: " + val("f-posfeel") + "  (رصيده الآن: " + val("s-posfeel") + "/10)");
