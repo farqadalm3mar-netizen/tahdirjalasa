@@ -1172,3 +1172,253 @@
     if (chunks.length > 1){
       /* ثبتت الحاجة إلى التقسيم: نعيد التجميع مع حجز مكان سطر «يتبع»
          في نهاية كل جزء عدا الأخير */
+
+      var followReserve = encLen("\n— يتبع: الجزء 88 —");
+      chunks = chunkLines(lines, budget - followReserve);
+    }
+    var total = chunks.length;
+    return chunks.map(function(c, i){
+      var t = partHeader(i + 1, total, name) + "\n" + c;
+      if (i < total - 1) t += "\n— يتبع: الجزء " + (i + 2) + " —";
+      return t;
+    });
+  }
+
+  function ordinal(n){
+    return ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن"][n - 1] || ("رقم " + n);
+  }
+  function partsPhrase(n){
+    return n === 2 ? "دفعتين متتاليتين" : n + " دفعات متتالية";
+  }
+
+  function validate(){
+    var missing = [];
+    if (!val("f-name")) missing.push("الاسم الكريم");
+    if (!val("f-problem")) missing.push("المشكلة الأساسية");
+    if (!document.querySelector('input[name="flex"]:checked')) missing.push("سؤال الوقت (المرونة بشأن التمديد)");
+    return missing;
+  }
+
+  var err = document.getElementById("err");
+  function showError(msg){
+    err.textContent = msg;
+    err.classList.add("show");
+    err.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  function hideError(){ err.classList.remove("show"); err.textContent = ""; }
+
+  var WA_LINK = "https://wa.me/17209494115";
+  /* الرسالة الكاملة بروابطها المرمّزة كانت تتجاوز 14000 حرف فتنكسر على
+     هواتف كثيرة. الحلّ: نسخة مختصرة بوسوم قصيرة تُقسَّم إلى أجزاء،
+     ولا يتجاوز رابط أيّ جزء هذا الحدّ الآمن */
+  var MAX_URL_LEN = 3500;
+  var sendLink = document.getElementById("btn-submit");
+  var doneMsg = document.getElementById("done-msg");
+  var answersText = document.getElementById("answers-text");
+  var copyStatus = document.getElementById("copy-status");
+  var directLink = document.getElementById("btn-direct");
+  var nextPartBtn = document.getElementById("btn-next-part");
+  var nextPartLabel = document.getElementById("next-part-label");
+  var lastMsg = "";
+  var parts = [];
+  var partsSent = 0;
+  var sendAttempted = false;
+
+  function showDone(){
+    document.getElementById("main").style.display = "none";
+    var done = document.getElementById("done");
+    done.style.display = "block";
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function legacyCopy(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = lastMsg;
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      ta.style.fontSize = "16px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(err){ return false; }
+  }
+
+  function copyAnswers(done){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastMsg).then(function(){ done(true); }, function(){ done(legacyCopy()); });
+    } else {
+      done(legacyCopy());
+    }
+  }
+
+  function reportCopy(ok){
+    copyStatus.textContent = ok
+      ? "تمّ نسخ إجاباتك بنجاح — افتح واتساب، والصقها في محادثة فرقد المعمار، ثم اضغط «إرسال»."
+      : "تعذّر النسخ التلقائي — اضغط مطوّلًا على النص في المربع بالأسفل واختر «نسخ»، ثم الصقه في محادثة واتساب.";
+  }
+
+  function partUrl(i){ return WA_LINK + "?text=" + encodeURIComponent(parts[i]); }
+
+  function prepareSend(){
+    var missing = validate();
+    if (missing.length){
+      showError("لطفًا أكمل الحقول الأساسية قبل الإرسال: " + missing.join("، ") + ".");
+      return null;
+    }
+    hideError();
+    lastMsg = compose();
+    answersText.value = lastMsg;
+    parts = buildParts();
+    partsSent = 0;
+    sendAttempted = true;
+    return partUrl(0);
+  }
+
+  var doneProgress = document.getElementById("done-progress");
+  var doneSteps = document.getElementById("done-steps");
+
+  function renderDoneSteps(){
+    doneSteps.innerHTML = "";
+    for (var i = 1; i <= parts.length; i++){
+      var chip = document.createElement("span");
+      chip.className = "step-chip" + (i <= partsSent ? " done" : (i === partsSent + 1 ? " current" : ""));
+      chip.textContent = "الجزء " + ordinal(i) + (i <= partsSent ? " ✓" : "");
+      doneSteps.appendChild(chip);
+    }
+  }
+
+  /* حالة شاشة التأكيد عند العودة من واتساب: شريط تقدّم واضح وزرّ الجزء
+     التالي إن بقيت أجزاء، أو رسالة الإتمام بعد فتح الجزء الأخير */
+  function refreshDone(){
+    if (parts.length > 1 && partsSent < parts.length){
+      var next = partsSent + 1;
+      doneProgress.style.display = "";
+      doneProgress.textContent = "أُرسل الجزء " + ordinal(partsSent) + " ✓ — بقي الجزء " + ordinal(next);
+      doneSteps.style.display = "flex";
+      renderDoneSteps();
+      doneMsg.textContent = "بقي " + (parts.length - partsSent) + " من الأجزاء حتى تصل إجاباتك كاملة إلى فرقد المعمار — اضغط الزر الأخضر بالأسفل لإرسال الجزء " + ordinal(next) + "، ثم العودة إلى هنا حتى تنتهي كل الأجزاء.";
+      nextPartLabel.textContent = "إرسال الجزء " + ordinal(next) + " (" + next + " من " + parts.length + ")";
+      nextPartBtn.href = partUrl(partsSent);
+      nextPartBtn.style.display = "";
+      directLink.href = partUrl(partsSent);
+      directLink.textContent = "أو افتح واتساب والجزء " + ordinal(next) + " مكتوب جاهز في الرسالة";
+      directLink.style.display = "";
+    } else if (parts.length > 1){
+      doneProgress.style.display = "";
+      doneProgress.textContent = "اكتمل إرسال استبيانك بالكامل، شكرًا لك ✓";
+      doneSteps.style.display = "flex";
+      renderDoneSteps();
+      doneMsg.textContent = "فُتحت كل أجزاء إجاباتك في واتساب (" + parts.length + " أجزاء) — تأكّد من ضغط «إرسال» في واتساب لكل جزء حتى تصل كاملة إلى فرقد المعمار. وإن فاتك جزء، فإجاباتك كاملة في المربع بالأسفل: انسخها والصقها في المحادثة.";
+      nextPartBtn.style.display = "none";
+      directLink.style.display = "none";
+    } else {
+      doneProgress.style.display = "none";
+      doneSteps.style.display = "none";
+      doneMsg.textContent = "فتحنا واتساب برسالة جاهزة فيها كلّ إجاباتك — اضغط «إرسال» داخل واتساب لتصل إلى فرقد المعمار. إن عدت إلى هذه الصفحة ولم تُرسلها بعد، فإجاباتك محفوظة في المربع بالأسفل: انسخها والصقها في المحادثة.";
+      nextPartBtn.style.display = "none";
+      if (parts.length === 1){
+        directLink.href = partUrl(0);
+        directLink.textContent = "أو افتح واتساب وإجاباتك مكتوبة جاهزة في الرسالة";
+        directLink.style.display = "";
+      }
+    }
+  }
+
+  /* أزرار الجزء التالي: ضغطتها تفتح واتساب بالجزء التالي وتقدّم العدّاد */
+  function advancePart(){
+    if (partsSent < parts.length) partsSent++;
+  }
+  nextPartBtn.addEventListener("click", advancePart);
+  directLink.addEventListener("click", function(){
+    if (parts.length > 1) advancePart();
+  });
+
+  /* إرشاد الدفعات فوق زر الإرسال: يظهر فقط حين تتجاوز الإجابات جزءًا واحدًا،
+     ويتحدّث أثناء الكتابة — وزرّ الإرسال نفسه يحمل رقم الجزء الأول */
+  var sendSteps = document.getElementById("send-steps");
+  var sendStepsText = document.getElementById("send-steps-text");
+  var sendStepsChips = document.getElementById("send-steps-chips");
+  var submitLabel = document.getElementById("submit-label");
+
+  function refreshSendUI(){
+    var n = 1;
+    try { n = buildParts().length; } catch(e){ n = 1; }
+    if (n > 1){
+      sendSteps.style.display = "";
+      sendStepsText.innerHTML = "إجاباتك طويلة، فستُرسل على <b>" + partsPhrase(n) + "</b> — <b>الخطوة 1 من " + n + "</b>: أرسل الجزء الأول الآن بالزر بالأسفل، ثم عُد إلى هذه الصفحة لإرسال " + (n === 2 ? "الجزء الثاني" : "بقية الأجزاء") + ".";
+      sendStepsChips.innerHTML = "";
+      for (var i = 1; i <= n; i++){
+        var chip = document.createElement("span");
+        chip.className = "step-chip" + (i === 1 ? " current" : "");
+        chip.textContent = "الجزء " + ordinal(i);
+        sendStepsChips.appendChild(chip);
+      }
+      submitLabel.textContent = "إرسال الجزء الأول (1 من " + n + ")";
+    } else {
+      sendSteps.style.display = "none";
+      submitLabel.textContent = "إرسال الإجابات عبر واتساب";
+    }
+  }
+  document.getElementById("intake").addEventListener("input", refreshSendUI);
+  document.getElementById("intake").addEventListener("change", refreshSendUI);
+  refreshSendUI();
+
+  /* زر الإرسال رابط حقيقي في الصفحة: ضغطة العميلة نفسها تفتح واتساب في
+     التبويب نفسه، بلا نقرة مبرمجة على رابط مخفي تُحظر كأنها نافذة منبثقة */
+  sendLink.addEventListener("click", function(e){
+    var url = prepareSend();
+    if (!url){ e.preventDefault(); return; }
+    sendLink.href = url;
+    partsSent = 1;
+  });
+
+  /* الإرسال بمفتاح الإدخال من لوحة المفاتيح يمرّ عبر رابط الإرسال نفسه */
+  document.getElementById("intake").addEventListener("submit", function(e){
+    e.preventDefault();
+    sendLink.click();
+  });
+
+  document.getElementById("btn-copy").addEventListener("click", function(){
+    if (!lastMsg) return;
+    copyAnswers(reportCopy);
+  });
+
+  /* زر النسخ الثانوي تحت زر الإرسال: ينسخ الإجابات كما هي في أيّ لحظة */
+  var copyMainStatus = document.getElementById("copy-main-status");
+  document.getElementById("btn-copy-main").addEventListener("click", function(){
+    lastMsg = compose();
+    copyAnswers(function(ok){
+      copyMainStatus.textContent = ok
+        ? "تم نسخ إجاباتك ✓ — الصقيها الآن في محادثتنا على واتساب."
+        : "تعذّر النسخ التلقائي — جرّبي الضغط مطوّلًا على إجاباتك ونسخها يدويًا.";
+    });
+  });
+
+  /* عند العودة من واتساب إلى الصفحة تظهر حالة الأجزاء وأدوات الاسترداد، لا نموذج ضائع */
+  window.addEventListener("pageshow", function(){
+    if (sendAttempted){ refreshDone(); showDone(); }
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (sendAttempted && document.visibilityState === "visible"){ refreshDone(); showDone(); }
+  });
+
+  document.getElementById("btn-again").addEventListener("click", function(){
+    document.getElementById("done").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    document.getElementById("intake").reset();
+    sendAttempted = false;
+    lastMsg = "";
+    parts = [];
+    partsSent = 0;
+    sendLink.href = WA_LINK;
+    nextPartBtn.style.display = "none";
+    doneProgress.style.display = "none";
+    doneSteps.style.display = "none";
+    directLink.style.display = "";
