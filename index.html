@@ -600,3 +600,174 @@
 
             <div class="q" style="margin-bottom:0">
               <label class="lab" for="f-parents-conflict">كطفل صغير، هل كنت ترى الوالدين في صراعات دائمة أمامك؟
+
+                <span class="hint">وإن نعم، صِف مثلث ألمك حينها في الحقول التالية: شعورك، وأفكارك، وما كنت تحسّ به في جسمك.</span>
+              </label>
+              <textarea id="f-parents-conflict" placeholder="صِف ما كنت تراه وتسمعه بينهما"></textarea>
+              <div style="display:grid;gap:10px;margin-top:10px">
+                <input type="text" id="f-conf-feel" placeholder="شعوري حينها: …" aria-label="شعورك أثناء صراعات الوالدين" />
+                <input type="text" id="f-conf-think" placeholder="أفكاري حينها: …" aria-label="أفكارك أثناء صراعات الوالدين" />
+                <input type="text" id="f-conf-body" placeholder="إحساسي في جسمي حينها: …" aria-label="إحساسك الجسدي أثناء صراعات الوالدين" />
+              </div>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة أثر تلك الصراعات عليك</span><span class="scale-val" id="v-conflict">5</span></div>
+                <input type="range" id="s-conflict" min="0" max="10" step="1" value="5" aria-label="شدة أثر صراعات الوالدين من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لم يعد يؤثّر</span><span>10 — يغمرني تمامًا</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q">
+              <label class="lab" for="f-partner-img">ما هي صورة الشريك الحالي؟</label>
+              <input type="text" id="f-partner-img" placeholder="كيف تراه في داخلك؟" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-partner-feel">صِف شعورك تجاه الشريك</label>
+              <input type="text" id="f-partner-feel" placeholder="ما الذي تشعر به تجاهه غالبًا؟" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-partner-think">صِف أفكارك تجاه الشريك</label>
+              <input type="text" id="f-partner-think" placeholder="ما الذي يدور في ذهنك عنه؟" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-partner-pattern">ماذا تفعل في العادة كنمط عند وجود مشكلة بينك وبين الشريك؟</label>
+              <textarea id="f-partner-pattern" placeholder="تنسحب؟ تنفجر؟ تصمت؟ تبذل أكثر؟…"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-bully">هل تعرّضت للتنمّر في الطفولة؟</label>
+              <input type="text" id="f-bully" placeholder="نعم / لا — وإن نعم، أين وممّن؟" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-bully-said">ما الذي كان يُقال عنك؟</label>
+              <input type="text" id="f-bully-said" placeholder="الكلمات أو الألقاب التي كانت تُوجَّه إليك" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-bully-feel">صِف شعورك تجاه ذلك</label>
+              <input type="text" id="f-bully-feel" placeholder="ما الذي كنت تشعر به حينها؟" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-bully-inner">وما هو حوارك الداخلي تجاهه؟</label>
+              <input type="text" id="f-bully-inner" placeholder="ما الذي كنت تقوله لنفسك في تلك اللحظات؟" />
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-bully-react">وكيف كنت تتصرّف كسلوك، كردّة فعل في مواجهة المتنمّر؟</label>
+              <input type="text" id="f-bully-react" placeholder="تهرب؟ تواجه؟ تتجمّد؟ تبكي؟…" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة أثر التنمّر عليك حتى اليوم</span><span class="scale-val" id="v-bully">5</span></div>
+                <input type="range" id="s-bully" min="0" max="10" step="1" value="5" aria-label="شدة أثر التنمر من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لم يعد يؤثّر</span><span>10 — يغمرني تمامًا</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <p style="margin-top:0"><b>التحرّش والاغتصاب:</b> نأسف لهذا السؤال، ولكنه يساعدنا في تشخيص حالتك. يمكنك عدم الإجابة عليه، أو تأجيله إلى داخل الجلسة، أو تفضيل عدم الحديث عنه إطلاقًا — اترك أيّ حقل فارغًا دون أيّ حرج.</p>
+
+            <div class="q">
+              <label class="lab" for="f-harass-out">هل تعرّضت لأيّ نوع من التحرّش الخارجي؟ وكم استمرّ؟</label>
+              <textarea id="f-harass-out" placeholder="اختياري تمامًا — يمكنك تركه فارغًا"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-harass-family">هل كان المتحرّش من داخل العائلة؟ وكم مرّة؟</label>
+              <textarea id="f-harass-family" placeholder="اختياري تمامًا — يمكنك تركه فارغًا"></textarea>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-rape">هل حدث اغتصاب كامل؟ وكم مرّة؟</label>
+              <textarea id="f-rape" placeholder="اختياري تمامًا — يمكنك تركه فارغًا"></textarea>
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">شدّة أثر ما حدث عليك اليوم</span><span class="scale-val" id="v-abuse">5</span></div>
+                <input type="range" id="s-abuse" min="0" max="10" step="1" value="5" aria-label="شدة أثر التحرش أو الاغتصاب من صفر إلى عشرة" />
+                <div class="ends"><span>0 — لم يعد يؤثّر</span><span>10 — يغمرني تمامًا</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q">
+              <span class="lab">حول ثلاثي الألم (شعورك، أفكارك، جسمك): أيّهم أكثر وجعًا؟
+                <span class="hint">رتّبهم من الأشدّ وجعًا إلى الأقلّ وجعًا.</span>
+              </span>
+              <div style="display:grid;gap:10px">
+                <select id="r-pain-1" aria-label="الأشد وجعًا">
+                  <option value="">الأشدّ وجعًا — اختر…</option>
+                  <option value="الشعور">الشعور</option>
+                  <option value="الأفكار">الأفكار</option>
+                  <option value="الجسم">الجسم</option>
+                </select>
+                <select id="r-pain-2" aria-label="الذي يليه وجعًا">
+                  <option value="">الذي يليه — اختر…</option>
+                  <option value="الشعور">الشعور</option>
+                  <option value="الأفكار">الأفكار</option>
+                  <option value="الجسم">الجسم</option>
+                </select>
+                <select id="r-pain-3" aria-label="الأقل وجعًا">
+                  <option value="">الأقلّ وجعًا — اختر…</option>
+                  <option value="الشعور">الشعور</option>
+                  <option value="الأفكار">الأفكار</option>
+                  <option value="الجسم">الجسم</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-people">حول الأشخاص الذين مرّوا بحياتك
+                <span class="hint">اذكر الأشخاص الذين يزعجونك، ثم رتّبهم من الشخص الأكثر إزعاجًا إلى الشخص الأقلّ إزعاجًا.</span>
+              </label>
+              <textarea id="f-people" placeholder="١- الأكثر إزعاجًا: …&#10;٢- …&#10;٣- …"></textarea>
+            </div>
+
+            <div class="q" style="margin-bottom:0">
+              <label class="lab" for="f-situations">رتّب المواقف المزعجة من الأشدّ إزعاجًا إلى الأقلّ إزعاجًا</label>
+              <textarea id="f-situations" placeholder="١- أشدّ موقف مزعج: …&#10;٢- …&#10;٣- …"></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="q">
+              <label class="lab" for="f-somatic">هل توجد أعراض جسدية متكرّرة بلا تفسير طبّي؟</label>
+              <input type="text" id="f-somatic" placeholder="صداع، قولون، خفقان، آلام متنقّلة… أو اكتب: لا يوجد" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-trauma">هل مررتَ بحدث صادم رئيسي؟
+                <span class="hint">في الطفولة أو المراهقة أو الرشد — هذا السؤال اختياري تمامًا، أجب فقط إن شعرت بالراحة لذلك.</span>
+              </label>
+              <textarea id="f-trauma" placeholder="اختياري — يمكنك تركه فارغًا"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-history">هل ذهبت إلى طبيب نفسي أو تأخذ أيّ أدوية نفسية؟</label>
+              <input type="text" id="f-history" placeholder="نعم / لا — وإن نعم، اذكر باختصار النوع والمدة" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-diagnosis">ما هو التشخيص الذي قيل لك؟</label>
+              <input type="text" id="f-diagnosis" placeholder="إن تمّ تشخيصك من قبل، اكتب التشخيص كما قيل لك" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-meds">اذكر نوع الأدوية النفسية التي تأخذها أو أخذتها</label>
+              <input type="text" id="f-meds" placeholder="أسماء الأدوية والجرعات إن عرفتها" />
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-wish">ما أهمّ تغيير تتمنّى أن يحدث بعد الجلسات؟</label>
+              <textarea id="f-wish" placeholder="لو تغيّر شيء واحد في حياتك، فما هو؟"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="lab" for="f-posfeel">ما هو أكثر شعور إيجابي أنت الآن لا تملكه، وتتمنّى لو تملكه بالفعل بعد الجلسة؟</label>
+              <input type="text" id="f-posfeel" placeholder="الطمأنينة؟ الأمان؟ الفرح؟ السلام الداخلي؟…" />
+              <div class="scale">
+                <div class="scale-top"><span class="scale-name">ما هو رصيد ذلك الشعور الإيجابي عندك الآن؟</span><span class="scale-val" id="v-posfeel">5</span></div>
